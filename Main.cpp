@@ -14,7 +14,7 @@ int main()
     cout << "Anna kokonaisluku (nolla lopettaa): ";
     if (!(cin >> luku))
     {
-        cout << "VIRHE: Syöte ei ole kokonaisluku!" << endl;
+        cout << "VIRHE: SyÃ¶te ei ole kokonaisluku!" << endl;
         cin.clear();
         cin.ignore(numeric_limits<streamsize>::max(), '\n');
         continue;

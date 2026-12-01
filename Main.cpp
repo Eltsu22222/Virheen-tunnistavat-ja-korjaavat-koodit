@@ -7,15 +7,26 @@ using namespace std;
 int main()
 {
     setlocale(LC_ALL, "Finnish");
+    while (true)
+    {
     int luku;
     cout << "=== VIRHEENTUNNISTUS DEMO ===" << endl;
-    cout << "Anna kokonaisluku: ";
+    cout << "Anna kokonaisluku (nolla lopettaa): ";
     if (!(cin >> luku))
     {
         cout << "VIRHE: Syöte ei ole kokonaisluku!" << endl;
-        return 1;
+        cin.clear();
+        cin.ignore(numeric_limits<streamsize>::max(), '\n');
+        continue;
+    }
+    if (luku == 0)
+    {
+        break;
     }
     ErrorDetector detector;
     detector.checkNumber(luku);
-    return 0;
+    cin.clear();
+    cin.ignore(numeric_limits<streamsize>::max(), '\n');
+    continue;
+    }
 }

@@ -44,3 +44,53 @@ std::string HammingCode::decode(const std::array<int, 8> &codeword)
     message += char('0' + codeword[7]);
     return message;
 }
+int HammingCode::calculateWeight(const std::array<int, 8> &codeword)
+{
+    int weight = 0;
+    for (int i = 1; i <= 7; i++)
+    {
+        if (codeword[i] == 1)
+        {
+            weight++;
+        }
+    }
+    return weight;
+}
+int HammingCode::calculateDistance(const std::array<int, 8> &first, const std::array<int, 8> &second)
+{
+    int distance = 0;
+    for (int i = 1; i <= 7; i++)
+    {
+        if (first[i] != second[i])
+        {
+            distance++;
+        }
+    }
+    return distance;
+}
+int HammingCode::calculateMinimumDistance()
+{
+    int minimumDistance = 7;
+    std::array<std::array<int, 8>, 16> codewords{};
+    for (int i = 0; i < 16; i++)
+    {
+        std::string message = "";
+        for (int bit = 3; bit >= 0; bit--)
+        {
+            message += char('0' + ((i >> bit) & 1));
+        }
+        codewords[i] = encode(message);
+    }
+    for (int i = 0; i < 16; i++)
+    {
+        for (int j = i + 1; j < 16; j++)
+        {
+            int distance = calculateDistance(codewords[i], codewords[j]);
+            if (distance < minimumDistance)
+            {
+                minimumDistance = distance;
+            }
+        }
+    }
+    return minimumDistance;
+}

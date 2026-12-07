@@ -128,12 +128,9 @@ void hammingMetrics()
     cout << "\nToinen jono: " << secondBits << endl;
     cout << "Hamming-paino: " << secondWeight << endl;
     cout << "\nHamming-etaisyys: " << distance << endl;
-    cout << "Hamming (7,4) minimietaisyys: "
-         << minimumDistance << endl;
-    cout << "Virheiden tunnistuskyky: "
-         << minimumDistance - 1 << endl;
-    cout << "Virheiden korjauskyky: "
-         << (minimumDistance - 1) / 2 << endl;
+    cout << "Hamming (7,4) minimietaisyys: " << minimumDistance << endl;
+    cout << "Virheiden tunnistuskyky: " << minimumDistance - 1 << endl;
+    cout << "Virheiden korjauskyky: " << (minimumDistance - 1) / 2 << endl;
 }
 int main()
 {

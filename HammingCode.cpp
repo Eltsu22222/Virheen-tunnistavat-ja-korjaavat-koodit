@@ -1,22 +1,40 @@
 #include "HammingCode.h"
+const int G[4][7] =
+    {
+        {1, 1, 1, 0, 0, 0, 0},
+        {1, 0, 0, 1, 1, 0, 0},
+        {0, 1, 0, 1, 0, 1, 0},
+        {1, 1, 0, 1, 0, 0, 1}};
+const int H[3][7] =
+    {
+        {1, 0, 1, 0, 1, 0, 1},
+        {0, 1, 1, 0, 0, 1, 1},
+        {0, 0, 0, 1, 1, 1, 1}};
 std::array<int, 8> HammingCode::encode(const std::string &message)
 {
     std::array<int, 8> code{};
-    code[3] = message[0] - '0';
-    code[5] = message[1] - '0';
-    code[6] = message[2] - '0';
-    code[7] = message[3] - '0';
-    code[1] = code[3] ^ code[5] ^ code[7];
-    code[2] = code[3] ^ code[6] ^ code[7];
-    code[4] = code[5] ^ code[6] ^ code[7];
+    for (int j = 0; j < 7; j++)
+    {
+        int result = 0;
+        for (int i = 0; i < 4; i++)
+        {
+            result ^= (message[i] - '0') * G[i][j];
+        }
+        code[j + 1] = result;
+    }
     return code;
 }
 int HammingCode::correct(std::array<int, 8> &received)
 {
-    int s1 = received[1] ^ received[3] ^ received[5] ^ received[7];
-    int s2 = received[2] ^ received[3] ^ received[6] ^ received[7];
-    int s4 = received[4] ^ received[5] ^ received[6] ^ received[7];
-    int errorPosition = s1 + (s2 * 2) + (s4 * 4);
+    int syndrome[3] = {0, 0, 0};
+    for (int i = 0; i < 3; i++)
+    {
+        for (int j = 0; j < 7; j++)
+        {
+            syndrome[i] ^= received[j + 1] * H[i][j];
+        }
+    }
+    int errorPosition = syndrome[0] + syndrome[1] * 2 + syndrome[2] * 4;
     if (errorPosition != 0)
     {
         received[errorPosition] ^= 1;

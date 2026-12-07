@@ -1,7 +1,7 @@
 #pragma once
 #ifndef ERRORDETECTOR_H
 #define ERRORDETECTOR_H
-#include "ErrorTypes.h"
+#include "Errortypes.h"
 class ErrorDetector
 {
 public:

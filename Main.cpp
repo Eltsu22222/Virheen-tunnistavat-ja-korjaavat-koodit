@@ -141,9 +141,7 @@ int main()
     int valinta;
     while (true)
     {
-        cout << "\n====================================\n";
         cout << "   VIRHEENTUNNISTUS JA -KORJAUS\n";
-        cout << "====================================\n";
         cout << "1. Kokonaisluvun virheentunnistus\n";
         cout << "2. Hamming (7,4) -koodaus ja korjaus\n";
         cout << "3. Hamming-metriikat\n";

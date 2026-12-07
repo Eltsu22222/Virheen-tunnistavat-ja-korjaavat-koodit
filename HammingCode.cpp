@@ -35,8 +35,7 @@ int HammingCode::correct(std::array<int, 8> &received)
     }
     return errorPosition;
 }
-std::string HammingCode::decode(
-    const std::array<int, 8> &codeword)
+std::string HammingCode::decode(const std::array<int, 8> &codeword)
 {
     std::string message;
     message += char('0' + codeword[3]);

@@ -5,6 +5,11 @@ const int G[4][7] =
         {1, 0, 0, 1, 1, 0, 0},
         {0, 1, 0, 1, 0, 1, 0},
         {1, 1, 0, 1, 0, 0, 1}};
+const int H[3][7] =
+    {
+        {0, 0, 0, 1, 1, 1, 1},
+        {0, 1, 1, 0, 0, 1, 1},
+        {1, 0, 1, 0, 1, 0, 1}};
 std::array<int, 8> HammingCode::encode(const std::string &message)
 {
     std::array<int, 8> code{};
@@ -19,17 +24,25 @@ std::array<int, 8> HammingCode::encode(const std::string &message)
     }
     return code;
 }
+std::array<int, 4> HammingCode::calculateSyndrome(const std::array<int, 8> &received)
+{
+    std::array<int, 4> syndrome{};
+    for (int i = 0; i < 3; i++)
+    {
+        int result = 0;
+        for (int j = 0; j < 7; j++)
+        {
+            result ^= H[i][j] * received[j + 1];
+        }
+        syndrome[i + 1] = result;
+    }
+    return syndrome;
+}
 int HammingCode::correct(std::array<int, 8> &received)
 {
-    int errorPosition = 0;
-    for (int i = 1; i <= 7; i++)
-    {
-        if (received[i] == 1)
-        {
-            errorPosition ^= i;
-        }
-    }
-    if (errorPosition != 0)
+    std::array<int, 4> syndrome = calculateSyndrome(received);
+    int errorPosition = syndrome[1] * 4 + syndrome[2] * 2 + syndrome[3];
+    if (errorPosition >= 1 && errorPosition <= 7)
     {
         received[errorPosition] ^= 1;
     }

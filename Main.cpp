@@ -3,6 +3,7 @@
 #include <limits>
 #include <clocale>
 #include <string>
+#include <array>
 #include <algorithm>
 #include "ErrorDetector.h"
 #include "HammingCode.h"
@@ -26,6 +27,14 @@ void printCodeword(const array<int, 8> &codeword)
     for (int i = 1; i <= 7; i++)
     {
         cout << codeword[i];
+    }
+    cout << endl;
+}
+void printSyndrome(const array<int, 4> &syndrome)
+{
+    for (int i = 1; i <= 3; i++)
+    {
+        cout << syndrome[i];
     }
     cout << endl;
 }
@@ -66,7 +75,7 @@ void hammingDemo()
     cin >> message;
     if (!isValidBits(message, 4))
     {
-        cout << "VIRHE: Anna tasan 4 bittiä (0 tai 1)!\n";
+        cout << "VIRHE: Anna tasan 4 bittia (0 tai 1)!\n";
         return;
     }
     array<int, 8> codeword = hamming.encode(message);
@@ -83,6 +92,9 @@ void hammingDemo()
     array<int, 8> received = stringToArray(receivedBits);
     cout << "\nVastaanotettu koodisana: ";
     printCodeword(received);
+    array<int, 4> syndrome = hamming.calculateSyndrome(received);
+    cout << "\nSyndrooma: ";
+    printSyndrome(syndrome);
     int errorPosition = hamming.correct(received);
     if (errorPosition == 0)
     {
@@ -138,7 +150,9 @@ int main()
     int valinta;
     while (true)
     {
+        cout << "\n====================================\n";
         cout << "   VIRHEENTUNNISTUS JA -KORJAUS\n";
+        cout << "====================================\n";
         cout << "1. Kokonaisluvun virheentunnistus\n";
         cout << "2. Hamming (7,4) -koodaus ja korjaus\n";
         cout << "3. Hamming-metriikat\n";

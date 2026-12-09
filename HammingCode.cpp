@@ -98,7 +98,9 @@ int HammingCode::calculateMinimumDistance()
     {
         for (int j = i + 1; j < 16; j++)
         {
-            int distance = calculateDistance(codewords[i], codewords[j]);
+            int distance =
+                calculateDistance(codewords[i], codewords[j]);
+
             if (distance < minimumDistance)
             {
                 minimumDistance = distance;

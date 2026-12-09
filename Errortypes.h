@@ -5,7 +5,7 @@ enum ErrorType
 {
     NEGATIVE_NUMBER
 };
-inline const char* getErrorMessage(ErrorType error)
+inline const char *getErrorMessage(ErrorType error)
 {
     switch (error)
     {

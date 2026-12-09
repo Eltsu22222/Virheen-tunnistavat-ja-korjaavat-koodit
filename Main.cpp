@@ -16,6 +16,7 @@ bool isValidBits(const string &bits, int expectedLength)
 array<int, 8> stringToArray(const string &bits)
 {
     array<int, 8> result{};
+
     for (int i = 0; i < 7; i++)
     {
         result[i + 1] = bits[i] - '0';
@@ -40,7 +41,8 @@ void printSyndrome(const array<int, 4> &syndrome)
 }
 void integerValidation()
 {
-    int luku;
+    string luku;
+    ErrorDetector detector;
     cout << "\n=== KOKONAISLUVUN VIRHEENTUNNISTUS ===\n";
     while (true)
     {
@@ -48,19 +50,14 @@ void integerValidation()
         if (!(cin >> luku))
         {
             if (cin.eof())
-            {
                 return;
-            }
             cout << "VIRHE: Syote ei ole kokonaisluku!\n";
             cin.clear();
             cin.ignore(numeric_limits<streamsize>::max(), '\n');
             continue;
         }
-        if (luku == 0)
-        {
+        if (luku == "0")
             break;
-        }
-        ErrorDetector detector;
         detector.checkNumber(luku);
     }
     cin.ignore(numeric_limits<streamsize>::max(), '\n');
@@ -154,16 +151,14 @@ int main()
         cout << "   VIRHEENTUNNISTUS JA -KORJAUS\n";
         cout << "====================================\n";
         cout << "1. Kokonaisluvun virheentunnistus\n";
-        cout << "2. Hamming (7,4) -koodaus ja korjaus\n";
+        cout << "2. Hamming (7,4)\n";
         cout << "3. Hamming-metriikat\n";
         cout << "0. Lopeta\n";
         cout << "\nValitse toiminto: ";
         if (!(cin >> valinta))
         {
             if (cin.eof())
-            {
                 break;
-            }
             cout << "VIRHE: Anna numero!\n";
             cin.clear();
             cin.ignore(numeric_limits<streamsize>::max(), '\n');

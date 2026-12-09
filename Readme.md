@@ -48,5 +48,3 @@ Ohjelmassa on kolme päätoimintoa:
    - Laskee Hamming-painon.
    - Laskee kahden bittijonon Hamming-etäisyyden.
    - Laskee Hamming (7,4) -koodin minimietäisyyden.
-## Tekijät
-Elias Mäkinen, Kevin Rasulzade, Artem Sorokin, Kastriot Ademi
